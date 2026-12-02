@@ -22,7 +22,7 @@ win() { cygpath -w "$1"; }
 
 ensure_simulator() {
     if ! tasklist | grep -qi "simulator.exe"; then
-        "$SDK_BIN/connectiq.bat" &
+        "$SDK_BIN/connectiq.bat" >/dev/null 2>&1 &
         sleep 6
     fi
 }
