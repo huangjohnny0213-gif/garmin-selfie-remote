@@ -256,7 +256,7 @@
   - `static let watchAppUUID = UUID(uuidString: "5aeb1698-8bcb-495a-84c0-2e71bdeee9a2")!`，註解指向 `watch/manifest.xml`。
   - `@Published var logLines: [String]`，最多保留 200 行，每行前面加上 `HH:mm:ss`。
   - `init()`：呼叫 `ConnectIQ.sharedInstance().initialize(withUrlScheme: "garminselfie-257a68", uiOverrideDelegate: nil)`，然後讀回已存的手錶清單，並對每支手錶註冊。
-  - `func selectDevices()`：呼叫 `showConnectIQDeviceSelection()`。
+  - `func selectDevices()`：呼叫 `showDeviceSelection()`（ObjC 是 `showConnectIQDeviceSelection`，Swift 匯入時改名）。
   - `func handleOpenURL(_ url: URL)`：
     - `url.scheme` 不等於 `garminselfie-257a68` 時，寫一行 log 就結束。
     - 否則呼叫 `parseDeviceSelectionResponse(from:)`。

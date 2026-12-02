@@ -58,7 +58,7 @@ final class GarminLink: NSObject, ObservableObject {
             log("找不到 Garmin Connect App，請先從 App Store 安裝")
         }
         log("開啟 Garmin Connect 選擇手錶…")
-        connectIQ.showConnectIQDeviceSelection()
+        connectIQ.showDeviceSelection()
     }
 
     func handleOpenURL(_ url: URL) {

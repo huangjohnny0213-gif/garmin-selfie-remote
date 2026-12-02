@@ -125,7 +125,7 @@ docs/                  設計文件、決策紀錄
   - 只寫入相簿的權限說明 `NSPhotoLibraryAddUsageDescription`。
   - 藍牙權限說明：`NSBluetoothAlwaysUsageDescription` 和 `NSBluetoothPeripheralUsageDescription` 都加。Garmin 官方文件和範例 App 用的不一樣，兩個都加最保險。
 - **跟手錶配對**：
-  - 呼叫 `showConnectIQDeviceSelection` 打開 Garmin Connect，使用者選好手錶後，Garmin Connect 會透過 URL scheme 回到我們的 App。
+  - 呼叫 `showConnectIQDeviceSelection`（Swift 名稱是 `showDeviceSelection()`）打開 Garmin Connect，使用者選好手錶後，Garmin Connect 會透過 URL scheme 回到我們的 App。
   - 回到 App 時，在 SwiftUI 的 `onOpenURL` 裡呼叫 `parseDeviceSelectionResponseFromURL:`，取得手錶清單。
   - 手錶清單存起來，下次打開 App 不用重新選。
   - 不使用 Associated Domains，因為免費 Apple ID 開不了這個權限。
