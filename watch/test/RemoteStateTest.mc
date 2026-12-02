@@ -65,3 +65,13 @@ function testTimeoutAfterAckNoop(logger as Logger) as Boolean {
     Test.assertEqual(s.state(), RemoteState.ACKED);
     return true;
 }
+
+(:test)
+function testLateCountdownAfterTimeoutIgnored(logger as Logger) as Boolean {
+    var s = new RemoteState();
+    s.onPress(1);
+    s.onTimeout();
+    Test.assertEqual(s.onEvent({"evt" => "countdown", "id" => 1}), false);
+    Test.assertEqual(s.state(), RemoteState.FAILED);
+    return true;
+}

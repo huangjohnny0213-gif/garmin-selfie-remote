@@ -1,3 +1,7 @@
 <strings>
     <string id="AppName">Selfie Remote</string>
+    <string id="StartToShoot">START to shoot</string>
+    <string id="Sending">Sending…</string>
+    <string id="PhoneGot">Phone got #$1$</string>
+    <string id="NoReply">No reply</string>
 </strings>

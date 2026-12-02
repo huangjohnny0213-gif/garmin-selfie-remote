@@ -1,3 +1,7 @@
 <strings>
     <string id="AppName">自拍遙控</string>
+    <string id="StartToShoot">START 拍照</string>
+    <string id="Sending">傳送中…</string>
+    <string id="PhoneGot">手機收到 #$1$</string>
+    <string id="NoReply">手機沒回應</string>
 </strings>
