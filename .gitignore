@@ -1,0 +1,19 @@
+# Connect IQ build output
+bin/
+*.prg
+*.iq
+*.prg.debug.xml
+
+# Developer signing key — never commit
+*.der
+*.pem
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# iOS build artifacts
+ios/build/
+*.ipa
+ios/*.xcodeproj/

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- App UUID 必須和 iOS 端 ios/GarminSelfie/GarminLink.swift 的 UUID 一致
+     (5aeb1698-8bcb-495a-84c0-2e71bdeee9a2；此處是去掉連字號的寫法)。
+     The iOS app (ios/GarminSelfie/GarminLink.swift, added later) must use the same UUID. -->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="5aeb16988bcb495a84c02e71bdeee9a2" type="watch-app" name="@Strings.AppName"
+        entry="SelfieApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="5.0.0">
+        <iq:products>
+            <iq:product id="instinctcrossoveramoled"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="Communications"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+            <iq:language>zht</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
