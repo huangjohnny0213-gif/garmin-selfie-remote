@@ -1,0 +1,66 @@
+# XcodeGen spec. The Xcode project is generated (in CI) with:
+#   cd ios && xcodegen generate
+# GarminSelfie.xcodeproj and GarminSelfie/Info.plist are generated files
+# (both gitignored); edit this file instead.
+name: GarminSelfie
+options:
+  bundleIdPrefix: com.hmj
+  deploymentTarget:
+    iOS: "16.0"
+
+packages:
+  SelfieCore:
+    path: SelfieCore
+  ConnectIQ:
+    url: https://github.com/garmin/connectiq-companion-app-sdk-ios
+    # Latest tag on 2026-12-02 (tag 1.8.0 = commit f0d29ff691d700a132d86205ed9bb091e336c2f7,
+    # which is also the current main HEAD).
+    exactVersion: 1.8.0
+
+targets:
+  GarminSelfie:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: GarminSelfie
+    dependencies:
+      - package: SelfieCore
+      - package: ConnectIQ
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hmj.garminselfie
+        PRODUCT_NAME: GarminSelfie
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        # Swift 5 language mode: avoids Swift 6 strict-concurrency errors
+        # around the ConnectIQ Objective-C delegates.
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        # Required by the ConnectIQ SDK (it uses Objective-C categories).
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
+    info:
+      path: GarminSelfie/Info.plist
+      properties:
+        CFBundleDisplayName: 自拍遙控
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Garmin Connect Mobile returns the device selection to this scheme.
+        # Must match GarminLink.urlScheme.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.hmj.garminselfie.ciq
+            CFBundleURLSchemes: [garminselfie-257a68]
+        # Lets the SDK (and GarminLink) check whether Garmin Connect is installed.
+        LSApplicationQueriesSchemes: [gcm-ciq]
+        NSBluetoothAlwaysUsageDescription: 用藍牙和 Garmin 手錶溝通
+        NSBluetoothPeripheralUsageDescription: 用藍牙和 Garmin 手錶溝通
+        UIBackgroundModes: [bluetooth-central]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Phase 2 adds the camera / photo library usage descriptions.
+
+schemes:
+  GarminSelfie:
+    build:
+      targets:
+        GarminSelfie: all
