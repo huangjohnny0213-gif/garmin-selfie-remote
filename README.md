@@ -19,8 +19,14 @@
 - 拍照用的是手機 App 自己做的取景畫面，不是系統內建的相機 App。
 - 手錶上**不需要**預覽畫面，手錶和手機之間只傳很小的指令。
 - 建議在手機上倒數（例如 3、2、1）再拍，可以把藍牙轉送的延遲蓋掉。
-
-## 還沒決定
-
-- 手機平台：Android（Kotlin + CameraX）還是 iPhone（Swift + AVFoundation）
-- 手錶觸發方式：按鈕、甩手腕，或兩種都要
+- 手機平台：**iPhone**（Swift + AVFoundation，搭配 Connect IQ Mobile SDK for iOS）。
+- 手錶觸發方式：**按實體按鈕**（不做甩手腕）。
+- 手錶型號：**Instinct Crossover AMOLED（軍事戰術版）**
+  - SDK 裝置 ID：`instinctcrossoveramoled`，Connect IQ API 6.0，圓形 390×390 AMOLED 螢幕。
+  - 沒有觸控螢幕，只能用 5 個按鍵操作：START（右上）、BACK（右下）、UP、DOWN，以及長按 UP 開選單。
+  - 可以裝 watch app（手錶 App），記憶體上限 768 KB，這個專案用不到那麼多。
+- 開發環境沒有 Mac，所以 iPhone App 的編譯和安裝方式如下：
+  - 用 **GitHub Actions 的 macOS 機器**在雲端編譯，產生沒有簽名的 `.ipa` 安裝檔。
+  - 在 Windows 上用 **Sideloadly 搭配免費 Apple ID** 簽名，再用 USB 裝到 iPhone。
+  - 用免費 Apple ID 安裝的 App 每 7 天會失效，要重新安裝。iPhone 也要先打開「開發者模式」。
+  - 跟 Garmin Connect 配對要用 URL scheme 的方式，不要用 Associated Domains，因為免費 Apple ID 開不了 Associated Domains 權限。
